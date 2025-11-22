@@ -1,4 +1,5 @@
-/load_balancer
+build/
 *.o
-*.out
-*.log
+load_balancer
+.vscode/
+.DS_Store

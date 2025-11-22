@@ -1,13 +1,19 @@
-CXX = g++
-CXXFLAGS = -O2 -std=c++17
+CXX      := g++
+CXXFLAGS := -std=c++17 -Wall -Wextra -pthread -O2
+LDFLAGS  := -pthread
 
-SRC = src/main.cpp
-OUT = load_balancer
+SRC_DIR  := src
+SRCS     := $(wildcard $(SRC_DIR)/*.cpp)
+OBJS     := $(SRCS:.cpp=.o)
+TARGET   := load_balancer
 
-all: $(OUT)
+all: $(TARGET)
 
-$(OUT): $(SRC)
-	$(CXX) $(CXXFLAGS) $(SRC) -o $(OUT)
+$(TARGET): $(OBJS)
+	$(CXX) $(OBJS) -o $@ $(LDFLAGS)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OUT)
+	rm -f $(SRC_DIR)/*.o $(TARGET)
